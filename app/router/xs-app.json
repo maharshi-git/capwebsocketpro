@@ -5,6 +5,12 @@
   },
   "routes": [
     {
+      "source": "^/chat/(.*)$",
+      "localDir": "chat",
+      "target": "$1",
+      "authenticationType": "xsuaa"
+    },
+    {
       "source": "^/ws/chat(.*)$",
       "target": "/ws/chat$1",
       "destination": "srv-api",

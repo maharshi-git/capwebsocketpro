@@ -33,9 +33,15 @@ entity Genres : cuid, sap.common.CodeList {
   name : localized String;
 }
 
+entity ChatSessions : cuid, managed {
+  title    : String(200);
+  chats    : Composition of many Chats on chats.session = $self;
+}
+
 entity Chats : cuid, managed {
-  message   : String(1000) @mandatory;
-  sender    : String;
+  message  : String(1000) @mandatory;
+  sender   : String;
+  session  : Association to ChatSessions @mandatory;
 }
 
 type Price : Decimal(9, 2);

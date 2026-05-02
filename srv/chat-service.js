@@ -105,6 +105,30 @@ module.exports = class ChatService extends cds.ApplicationService {
 
       broadcastToSession(sessionId, { event: 'receivedMessage', data: created });
 
+      // Auto-reply: send 3 bot messages over ~1 second
+      const replies = [
+        `Bot: I received your message "${message}"`,
+        `Bot: Processing your request...`,
+        `Bot: Here is my response to "${message}" ✓`,
+      ];
+      for (let i = 0; i < replies.length; i++) {
+        setTimeout(async () => {
+          const replyEntry = {
+            ID: cds.utils.uuid(),
+            message: replies[i],
+            sender: 'bot',
+            session_ID: sessionId,
+            createdAt: new Date().toISOString(),
+            createdBy: 'bot',
+            modifiedAt: new Date().toISOString(),
+            modifiedBy: 'bot',
+          };
+          await INSERT.into(Chats).entries(replyEntry);
+          const [saved] = await SELECT.from(Chats).where({ ID: replyEntry.ID });
+          broadcastToSession(sessionId, { event: 'receivedMessage', data: saved });
+        }, (i + 1) * 333);
+      }
+
       return created;
     });
 

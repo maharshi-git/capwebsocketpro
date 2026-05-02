@@ -5,8 +5,7 @@
     "@cap-js/hana": "^2",
     "@sap/cds": "^9",
     "@sap/xssec": "^4",
-    "redis": "^5.0.0",
-    "kafkajs": "^2"
+    "ws": "^8.20.0"
   },
   "devDependencies": {
     "@cap-js/sqlite": "^2",
@@ -18,17 +17,12 @@
   "private": true,
   "cds": {
     "requires": {
-"[development]": {
+      "[development]": {
         "auth": "dummy"
       },
       "[production]": {
         "auth": "xsuaa"
-      },
-      "messaging": {
-        "kind": "enterprise-messaging"
-      },
-      "destinations": true,
-      "html5-repo": true
+      }
     }
   }
 }

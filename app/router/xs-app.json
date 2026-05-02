@@ -1,6 +1,16 @@
 {
   "authenticationMethod": "route",
+  "websockets": {
+    "enabled": true
+  },
   "routes": [
+    {
+      "source": "^/ws/chat(.*)$",
+      "target": "/ws/chat$1",
+      "destination": "srv-api",
+      "authenticationType": "xsuaa",
+      "csrfProtection": false
+    },
     {
       "source": "^/(.*)$",
       "target": "$1",

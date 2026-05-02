@@ -33,6 +33,11 @@ entity Genres : cuid, sap.common.CodeList {
   name : localized String;
 }
 
+entity Chats : cuid, managed {
+  message   : String(1000) @mandatory;
+  sender    : String;
+}
+
 type Price : Decimal(9, 2);
 
 

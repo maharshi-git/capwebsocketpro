@@ -39,9 +39,12 @@ entity ChatSessions : cuid, managed {
 }
 
 entity Chats : cuid, managed {
-  message  : String(1000) @mandatory;
-  sender   : String;
-  session  : Association to ChatSessions @mandatory;
+  message        : String(1000);
+  sender         : String;
+  session        : Association to ChatSessions @mandatory;
+  attachmentName : String(500);
+  attachmentType : String(200);
+  attachmentData : LargeString;
 }
 
 type Price : Decimal(9, 2);

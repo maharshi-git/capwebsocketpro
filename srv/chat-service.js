@@ -84,15 +84,18 @@ module.exports = class ChatService extends cds.ApplicationService {
     });
 
     this.on('sendMessage', async (req) => {
-      const { sessionId, message } = req.data;
+      const { sessionId, message, attachmentName, attachmentType, attachmentData } = req.data;
       const sender = req.user.id;
       const now = new Date().toISOString();
 
       const entry = {
         ID: cds.utils.uuid(),
-        message,
+        message: message || null,
         sender,
         session_ID: sessionId,
+        attachmentName: attachmentName || null,
+        attachmentType: attachmentType || null,
+        attachmentData: attachmentData || null,
         createdAt: now,
         createdBy: sender,
         modifiedAt: now,
